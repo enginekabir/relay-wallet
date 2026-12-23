@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: relay
+      POSTGRES_PASSWORD: localdemo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d relay"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - data:/var/lib/postgresql/data
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3400:3400"
+    environment:
+      CONTAINER_MODE: "1"
+      DATABASE_URL: postgres://postgres:localdemo@db:5432/relay
+      WALLET_KEYS:
+volumes:
+  data:
