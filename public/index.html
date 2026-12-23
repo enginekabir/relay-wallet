@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay | Wallet lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f5;color:#142f38;font:16px/1.5 system-ui}
+main{width:min(940px,92%);margin:3vw auto}header,section,article,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,article,footer{justify-content:space-between}header{margin-bottom:24px}strong{font-size:25px;letter-spacing:-1px}
+small,label{font-size:13px;color:#526970}header small{letter-spacing:2px;font-weight:bold}
+section{align-items:stretch}aside,form,article{background:white;border-radius:18px;padding:24px}
+aside{flex:1;background:#123f46;color:white;display:grid;align-content:center}aside span{color:#b2f2d9}
+h1{font-size:40px;margin:10px 0;letter-spacing:-2px}h2{font-size:21px}form{flex:1.5}
+input,select,button{border:1px solid #d6e0e1;border-radius:9px;padding:11px;font:inherit;background:white;color:inherit}
+input,select{width:100%;margin:6px 0 15px}button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{border-color:#168469}button:first-of-type{background:#a0efc8;border-color:transparent}
+button:disabled{opacity:.6}article{margin:9px 0;padding:16px}article small{display:block;overflow-wrap:anywhere}
+output{display:block;padding:14px 0;color:#12634d}p{margin:6px 0}b{text-transform:capitalize}
+@media(max-width:640px){section>*{min-width:100%}main{margin:24px auto}}
+</style>
+<main>
+<header><strong><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L20 3M5 3H20V18" stroke="#168469" stroke-width="4" fill="none"/></svg> Relay</strong><small>LOCAL SIMULATOR</small></header>
+<section>
+<aside><span>Available balance</span><h1 id="balance">—</h1>Demo wallet · NGN</aside>
+<form hidden id="login"><label for="key">Wallet access key</label>
+<input type="password" id="key" autocomplete="off" required><button>Unlock</button></form>
+<form id="order" hidden>
+<label for="plan">Buy data for 0800 000 0000 · Fictional plans</label>
+<select id="plan"><option value="small">500 MB · ₦250</option><option value="standard" selected>1 GB · ₦500</option><option value="large">2 GB · ₦1,000</option></select>
+<button type="submit">Buy once</button> <button type="button" id="race">Send 20 identical requests</button>
+</form>
+</section>
+<output id="notice">Each purchase starts pending. Simulate a provider response below.</output>
+<small id="metrics"></small><footer><h2>Recent purchases</h2><small>Last 30 · No real funds or mobile data</small></footer>
+<div id="history"></div>
+</main>
+<script src="/app.js"></script>
+</html>
