@@ -1,0 +1,17 @@
+{
+  "source": "Local loopback HTTP, synthetic requests, logging disabled",
+  "node": "v24.24.0",
+  "postgres": "19.0",
+  "batches": 20,
+  "concurrency": 25,
+  "requests": 500,
+  "replays": 480,
+  "balance": 0,
+  "debits": 20,
+  "orders": 20,
+  "elapsed_ms": 1467.6,
+  "requests_per_second": 340.7,
+  "p50_ms": 41.46,
+  "p95_ms": 76.61,
+  "p99_ms": 284.92
+}
