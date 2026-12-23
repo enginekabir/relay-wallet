@@ -1,0 +1,7 @@
+services:
+  app:
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    user: node
+    command: sleep infinity

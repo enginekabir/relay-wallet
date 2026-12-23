@@ -1,0 +1,14 @@
+{
+  "name": "Relay Wallet",
+  "dockerComposeFile": ["../compose.yaml","compose.dev.yaml"],
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "overrideCommand": true,
+  "forwardPorts": [3400],
+  "portsAttributes": {
+    "3400": { "label": "Relay Wallet", "onAutoForward": "openPreview" }
+  },
+  "postCreateCommand": "npm ci --ignore-scripts",
+  "postStartCommand": "nohup npm start >/tmp/relay-start.log 2>&1 </dev/null &",
+  "shutdownAction": "stopCompose"
+}
